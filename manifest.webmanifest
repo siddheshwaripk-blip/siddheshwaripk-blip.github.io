@@ -1,0 +1,17 @@
+{
+  "name": "সিদ্ধেশ্বরী কালী মন্দির",
+  "short_name": "মন্দির",
+  "description": "সিদ্ধেশ্বরী কালী মন্দিরের নোটিশ, পূজা, পঞ্জিকা ও অনুদানের তথ্য",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "bn",
+  "background_color": "#FFF6E5",
+  "theme_color": "#8B1E24",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
