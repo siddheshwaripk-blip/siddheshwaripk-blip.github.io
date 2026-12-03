@@ -5,7 +5,7 @@ self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=="GET")return;
-  if(u.hostname==="www.gstatic.com"){ // Firebase-এর কোড একবার নামলে অফলাইনেও চলবে
+  if(u.hostname==="cdn.jsdelivr.net"){ // Supabase-এর কোড একবার নামলে অফলাইনেও চলবে
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{const cp=x.clone();caches.open(C).then(c=>c.put(r,cp));return x})));return}
   if(u.origin!==location.origin)return;
   e.respondWith(fetch(r).then(x=>{const cp=x.clone();caches.open(C).then(c=>c.put(r,cp));return x})
