@@ -13,11 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ping database
+      - name: Ping Supabase
         env:
           URL: ${{ secrets.SUPABASE_URL }}
           KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          curl -fsS "$URL/rest/v1/site?select=id&limit=1" \
-            -H "apikey: $KEY"
-            
+          curl -i "$URL/rest/v1/site?select=id&limit=1" \
+            -H "apikey: 
+            $KEY"
