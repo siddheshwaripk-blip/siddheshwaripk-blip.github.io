@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.siddheshwari.kalimandir",
+        "sha256_cert_fingerprints": ["59:24:C7:81:FF:7B:C0:DA:B7:4D:E1:C2:EE:93:C5:00:8D:67:FE:3C:05:76:24:8E:06:03:01:52:04:63:8F:52"]
+      }
+    }]
