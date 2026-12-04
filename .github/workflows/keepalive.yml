@@ -12,4 +12,4 @@ jobs:
         run: |
           URL=$(grep -oP 'SUPABASE_URL\s*=\s*"\K[^"]+' config.js)
           KEY=$(grep -oP 'SUPABASE_KEY\s*=\s*"\K[^"]+' config.js)
-          curl -fsS "$URL/rest/v1/site?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
+          curl -fsS "$URL/rest/v1/site?select=id&limit=1" -H "apikey: $KEY"
