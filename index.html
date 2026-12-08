@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8B1E24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>সিদ্ধেশ্বরী কালী মন্দির</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@600;700&family=Pacifico&display=swap">
+<style>
+:root{--bg:#FFF6E5;--surf:#fff;--ink:#3a1a1a;--mute:#7a5c52;--line:#ead9bd;--gold:#E8A317;--goldink:#8a5a00;--in:#2F6B4F;--out:#B3261E;--hd:#8B1E24;--hdink:#fff;--mar:#8B1E24;--tan:#E8D5B0;--sub:#F6D48A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mar:#f6d48a;--tan:#2c3656;--sub:#f6d48a;--bg:#11172a;--surf:#1a2238;--ink:#eef1f8;--mute:#a3adc6;--line:#2c3656;--gold:#f0b73a;--goldink:#f6d48a;--in:#6fcf9f;--out:#ff8a80;--hd:#0b1020;color-scheme:dark}}
+:root[data-theme="dark"]{--mar:#f6d48a;--tan:#2c3656;--sub:#f6d48a;--bg:#11172a;--surf:#1a2238;--ink:#eef1f8;--mute:#a3adc6;--line:#2c3656;--gold:#f0b73a;--goldink:#f6d48a;--in:#6fcf9f;--out:#ff8a80;--hd:#0b1020;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.6}
+h1,h2{font-family:"Noto Serif Bengali",Georgia,serif;margin:0}
+header{background:linear-gradient(135deg,#8B1E24 0%,#A8321C 55%,#C2570C 100%);color:var(--hdink);padding:18px 14px 16px 18px;border-bottom:4px solid var(--gold);display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+header h1{font-size:23px;line-height:1.35}
+header p{margin:2px 0 0;opacity:.85;font-size:14px}
+#burger{flex:none;width:44px;height:44px;background:rgba(255,255,255,.12);border-radius:10px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 11px}
+#burger span{display:block;height:3px;border-radius:2px;background:var(--hdink)}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
+#ov.open{display:block}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(82vw,300px);background:var(--surf);z-index:30;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(100%);visibility:hidden;transition:transform .2s,visibility .2s;overflow-y:auto;border-left:4px solid var(--gold)}
+#drawer.open{transform:none;visibility:visible}
+#drawer h2{font-size:16px;padding:6px 18px 10px;color:var(--mute)}
+#drawer button{display:block;width:100%;text-align:left;background:none;color:var(--ink);border-radius:0;padding:13px 18px;border-left:4px solid transparent;margin-left:-4px}
+#drawer button[aria-current="page"]{background:var(--bg);font-weight:600;border-left-color:var(--gold)}
+main{max-width:640px;margin:0 auto;padding:16px}
+.pg[hidden]{display:none}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sum div{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.sum small{display:block;color:var(--mute);font-size:12px}
+.sum b{font-size:18px}
+.in{color:var(--in)}.out{color:var(--out)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:10px}
+.txt{white-space:pre-wrap;margin:0}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 14px}
+.pri{background:var(--gold);color:#2a1c00;font-weight:600;width:100%;margin-top:12px}
+.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:100%;margin-top:10px}
+.del{background:transparent;color:var(--mute);padding:4px 8px;flex:none}
+.adm,.adm-i{display:none}
+body.admin .adm{display:block}body.admin .adm-i{display:inline-block}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .m{flex:1;min-width:0}
+.item .t{font-weight:600}
+.item .s{font-size:13px;color:var(--mute)}
+.amt{font-weight:600;white-space:nowrap}
+.empty{color:var(--mute);text-align:center;padding:12px 0}
+.time{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--goldink);min-width:84px}
+a.call{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;font-size:14px}
+.mem{padding:12px 0;border-top:1px solid var(--line)}.mem:first-of-type{border-top:0}
+.mem .top{display:flex;align-items:center;gap:12px}.mem .top .t{flex:1;min-width:0;font-size:17px}
+.ph{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--bg);border:3px solid var(--gold);flex:none;display:flex;align-items:center;justify-content:center;font-size:30px}
+.mem .sub{margin-top:6px;font-size:14px}.mem .sub .r{font-weight:600;color:var(--goldink)}.mem .sub a{color:var(--ink)}
+.brand{display:flex;gap:12px;align-items:center}.logo{font-size:36px;line-height:1}
+header p.ad{color:var(--sub);opacity:1;font-size:15px}
+.card h2{color:var(--mar)}
+.hero{border-radius:18px;overflow:hidden;margin-bottom:14px;background:var(--tan)}
+.hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero .ph0{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:72px;background:var(--line)}
+.hero .cap{padding:18px 14px;text-align:center}
+.hero h2{font-size:25px;color:var(--mar)}.hero p{margin:6px 0 0;color:var(--mute)}
+h3.sh{font-family:"Noto Serif Bengali",Georgia,serif;font-size:22px;color:var(--mar);margin:20px 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.tile{background:var(--surf);border:2px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;color:var(--mar);display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile span{font-size:40px;line-height:1.1}
+.late{background:var(--tan);border-radius:16px;padding:14px;margin-bottom:14px}.late h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.late .t{font-weight:600}.late .s{font-size:13px;color:var(--mute)}
+.cta{display:block;width:100%;background:linear-gradient(135deg,#8B1E24,#C2570C);color:#FFE9A8;border-radius:16px;padding:18px 12px;text-align:center;margin-bottom:14px}
+.cta b{display:block;font-family:"Noto Serif Bengali",Georgia,serif;font-size:21px}.cta small{display:block;color:var(--hdink);font-size:14px;margin-top:4px}
+.pay{text-align:center;border:2px solid var(--gold);background:linear-gradient(180deg,rgba(232,163,23,.2),transparent 75%),var(--surf)}.pay .num{font-family:"Noto Serif Bengali",Georgia,serif;font-size:28px;font-weight:700;color:var(--mar);letter-spacing:1px;margin:6px 0 2px}
+.pay .chips{display:flex;gap:8px;justify-content:center;margin:4px 0 8px}.pay .chips span{border-radius:999px;padding:4px 16px;font-weight:600;font-size:14px;color:#fff}
+.dev{text-align:center;padding:10px 16px 28px;color:var(--mute);font-family:"Pacifico",cursive,Georgia,serif;font-size:17px}
+.tile.gold{background:linear-gradient(135deg,#F6D48A,#E8A317);border-color:#E8A317;color:#5a1216;font-weight:600}
+.sum div:nth-child(1){background:rgba(47,107,79,.14);border-color:var(--in)}.sum div:nth-child(2){background:rgba(179,38,30,.12);border-color:var(--out)}.sum div:nth-child(3){background:rgba(232,163,23,.2);border-color:var(--gold)}
+.pjh{display:flex;align-items:center;justify-content:space-between;text-align:center;margin-bottom:10px}.pjh b{display:block;font-size:17px;color:var(--mar)}.pjh small{color:var(--mute);font-size:13px}
+.pjh button{width:40px;height:40px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:22px;padding:0;flex:none}
+.pjg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.pjg .wd{text-align:center;font-size:12px;color:var(--mute);padding:4px 0}
+.pjg button.d{background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:4px 0;border-radius:8px;display:flex;flex-direction:column;align-items:center;line-height:1.25;min-height:50px;position:relative}
+.pjg button.d b{font-size:16px}.pjg button.d i{font-style:normal;font-size:11px;color:var(--mute)}
+.pjg button.d.today{border:2px solid var(--gold)}
+.pjg button.d.sel{background:var(--gold);border-color:var(--gold)}.pjg button.d.sel b,.pjg button.d.sel i{color:#2a1c00}
+.pjg button.d.mk::after{content:"";position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--out)}
+.pjg button.d u{position:absolute;top:2px;left:4px;font-size:10px;text-decoration:none;line-height:1}
+.pjd{margin-top:12px;padding:12px;background:var(--tan);border-radius:12px}.pjd .t{font-weight:600}.pjd .s{font-size:14px;color:var(--mute)}.pjd p{margin:6px 0 0}
+#drawer h2{color:var(--mar)}
+#drawer button::before{margin-right:10px}
+#drawer button[data-p]{border-left-color:var(--c)}
+#drawer button[aria-current="page"]{background:var(--tan)}
+#drawer button[data-p="home"]{--c:#8B1E24}#drawer button[data-p="home"]::before{content:"🏠"}
+#drawer button[data-p="history"]{--c:#8a5a00}#drawer button[data-p="history"]::before{content:"📜"}
+#drawer button[data-p="puja"]{--c:#C2570C}#drawer button[data-p="puja"]::before{content:"🙏"}
+#drawer button[data-p="notice"]{--c:#B3261E}#drawer button[data-p="notice"]::before{content:"📢"}
+#drawer button[data-p="donate"]{--c:#E8A317}#drawer button[data-p="donate"]::before{content:"💰"}
+#drawer button[data-p="committee"]{--c:#2F6B4F}#drawer button[data-p="committee"]::before{content:"👥"}
+#drawer button[data-p="priest"]{--c:#C2570C}#drawer button[data-p="priest"]::before{content:"🕉️"}
+#drawer button[data-p="contact"]{--c:#1D6FA5}#drawer button[data-p="contact"]::before{content:"📞"}
+#drawer button[data-p="feedback"]{--c:#C2570C}#drawer button[data-p="feedback"]::before{content:"💬"}
+#drawer button[data-p="settings"]{--c:#6b5b95}#drawer button[data-p="settings"]::before{content:"⚙️"}
+#drawer button[data-p="admin"]{--c:#555}#drawer button[data-p="admin"]::before{content:"🔐"}
+.loc{display:block;text-align:center;text-decoration:none;font-weight:600;color:#fff;background:linear-gradient(135deg,#2F6B4F,#1D6FA5);border-radius:16px;padding:14px;margin-bottom:14px}
+#pj{border-top:5px solid var(--gold)}
+.pjh{background:linear-gradient(135deg,#8B1E24,#C2570C);border-radius:12px;padding:8px}.pjh b{color:#FFE9A8}.pjh small{color:#fff;opacity:.9}.pjh button{background:rgba(255,255,255,.2);color:#fff;border:0}
+.pjg .wd{background:var(--tan);color:var(--mar);font-weight:600;border-radius:6px}
+.pjg button.d:has(u.p){background:rgba(232,163,23,.32);border-color:#E8A317}
+.pjg button.d:has(u.a){background:rgba(90,100,170,.3);border-color:#5a64aa}
+.pjg button.d:has(u.e){background:rgba(47,107,79,.26);border-color:#2F6B4F}
+.pjg button.d.sel,.pjg button.d.sel:has(u){background:var(--gold);border-color:var(--gold)}
+.pjd{border-left:5px solid var(--mar)}.pjd .t{color:var(--mar)}.pjd p b{color:var(--out)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ptab{background:var(--surf);color:var(--mar);border:2px solid var(--line);border-radius:14px;padding:14px 8px;font-weight:600;font-size:16px}
+.ptab.wide{grid-column:1/-1}
+.ptab.on{background:linear-gradient(135deg,#8B1E24,#C2570C);color:#fff;border-color:transparent}
+.magh{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#FFE9A8,#F6B93B);color:#5a1216;border-left:6px solid #8B1E24;border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(139,30,36,.18)}
+.magh span{font-size:36px;line-height:1}.magh p{margin:0;font-weight:600;line-height:1.55}
+.chk{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--ink)}.chk input{width:auto}
+.th{display:block;margin-top:8px;max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--line)}
+.fl{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;word-break:break-all}
+.dlw{margin-top:6px}
+.dl{display:inline-block;padding:2px 11px;border-radius:999px;background:linear-gradient(135deg,#8B1E24,#C2570C);color:#fff;font-size:13px;font-weight:600}
+.dl.today{background:#2F6B4F}.dl.done{background:var(--line);color:var(--mute);font-weight:400}
+.nt{margin:6px 0 0;font-size:14px;color:var(--ink)}
+.pcard{background:#1d1814;color:#f6ede4;border-radius:22px;padding:18px;margin-bottom:14px;border:1px solid #3a2f27}
+.pbadge{display:inline-block;background:#3b2a1a;color:#f6a53a;border-radius:999px;padding:6px 16px;font-weight:600}
+.pbig{font-family:"Noto Serif Bengali",Georgia,serif;font-size:30px;font-weight:700;margin:10px 0 4px}
+.psub{color:#b8a99b;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pchip{border:1.5px solid #7a5428;color:#f6a53a;border-radius:999px;padding:3px 14px;font-weight:600;font-size:14px}
+.tl{position:relative;height:24px;border-radius:12px;background:#5b4328;margin:16px 0 8px}
+.tl i{position:absolute;top:0;bottom:0;border-radius:12px}.tl .g{background:#5fd18a}.tl .r{background:#ff8a7a}.tl .n{width:3px;background:#fff;top:-3px;bottom:-3px;border-radius:2px}
+.tlt{display:flex;justify-content:space-between;font-weight:600}
+.lg{display:flex;gap:10px;align-items:center;margin:6px 0;color:#e9dccf}.lg i{width:14px;height:14px;border-radius:5px;display:inline-block;flex:none}
+.p3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #3a322c;border-radius:18px;background:#26201c;margin-top:14px;text-align:center;padding:8px 0}
+.p3 div{padding:6px 4px}.p3 small{display:block;color:#b8a99b;font-size:13px}.p3 b{font-size:17px}
+.plink{display:block;text-align:right;color:#f6a53a;font-weight:600;margin-top:12px;background:none;width:100%;padding:8px 0}
+.sky{position:relative;height:370px;margin:-16px -16px 0;padding:16px 18px;overflow:hidden}
+.sky.day{background:linear-gradient(#3f74b8,#86b4de 65%,#d3e4f4);color:#14234a}
+.sky.night{background:linear-gradient(#080f2b,#1b2754 70%,#33427a);color:#eaf0ff}
+.sky.night::before{content:"";position:absolute;inset:0;background:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 30% 9%,#fff,transparent),radial-gradient(1.6px 1.6px at 55% 14%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 8%,#fff,transparent),radial-gradient(1.6px 1.6px at 90% 26%,#fff,transparent),radial-gradient(1.2px 1.2px at 66% 33%,#fff,transparent),radial-gradient(1.2px 1.2px at 8% 38%,#fff,transparent)}
+.sky>*{position:relative}.sky .arc{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:6 8;vector-effect:non-scaling-stroke}
+.sky .arc path{vector-effect:non-scaling-stroke}
+.sky .nav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.sky .nav button{background:rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:6px 14px;font-size:14px}
+.sky .dn{font-size:92px;font-weight:700;line-height:1;color:#a2420f;font-family:"Noto Serif Bengali",Georgia,serif}.night .dn{color:#ffb86b}
+.sky .mn{font-size:30px;font-weight:700;line-height:1.1;margin-top:-6px}
+.sky .ys{opacity:.75;font-size:15px}
+.sky .tt{font-size:22px;font-weight:700;margin:8px 0}.sky .tt i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffb52e;margin-right:8px}
+.sky .chips{display:flex;gap:8px;flex-wrap:wrap}.sky .chips span{border:1.5px solid rgba(80,100,160,.6);border-radius:999px;padding:5px 13px;font-size:14px;background:rgba(255,255,255,.18)}
+.sky .body{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.sun{width:46px;height:46px;border-radius:50%;background:#ffc24b;box-shadow:0 0 0 14px rgba(255,205,90,.28),0 0 50px 24px rgba(255,200,70,.4)}
+.sky .tmp{position:absolute;right:14px;bottom:30px;width:74px;height:110px}
+.sky .hill{position:absolute;left:-10%;right:-10%;bottom:-70px;height:130px;border-radius:50%;background:#17120f}
+.sheet{background:#17120f;color:#f6ede4;margin:-22px -16px -16px;padding:20px 16px 26px;border-radius:26px 26px 0 0;position:relative;z-index:3}
+.sheet .box{background:#26201c;border:1px solid #3a322c;border-radius:20px;padding:14px;margin-bottom:14px}
+.sheet .g3,.sheet .g4{display:grid;text-align:center;gap:6px}.sheet .g3{grid-template-columns:repeat(3,1fr)}.sheet .g4{grid-template-columns:repeat(4,1fr)}
+.sheet small{display:block;color:#b8a99b;font-size:13px}.sheet .g3 b{display:block;font-size:20px;margin:2px 0 8px}.sheet .g4 b{display:block;font-size:15px;margin-top:6px}
+.sheet .bar{height:6px;border-radius:3px;background:#453b34;overflow:hidden}.sheet .bar i{display:block;height:100%}
+.sheet h3{margin:0 0 8px;font-family:"Noto Serif Bengali",Georgia,serif;font-size:18px;color:#f6a53a}
+.sheet .pr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #3a322c}.sheet .pr:first-of-type{border-top:0}
+.sheet .pr span{color:#d8c9bb}.sheet .pr b{text-align:right;font-weight:600}
+.sheet .bad b{color:#ff9a8a}.sheet .good b{color:#7be0a2}
+.sheet .foot{text-align:center;color:#c9bbad;margin:4px 0 14px}
+.sheet .pmbtn{display:block;width:100%;background:#f6a53a;color:#2a1700;font-weight:700;border-radius:14px;padding:14px;margin-bottom:14px}
+.sheet .nt2{color:#b8a99b;font-size:13px;margin:6px 0 0}
+.tile{position:relative}
+.tile.hot{background:linear-gradient(135deg,#B3261E,#E8570C);color:#fff;border-color:transparent;animation:pulse 1.6s infinite}
+.tile .nb{position:absolute;top:8px;right:10px;background:#fff;color:#B3261E;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;font-style:normal}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,87,12,.55)}50%{box-shadow:0 0 0 10px rgba(232,87,12,0)}}
+#drawer button[data-p="notice"].hot{background:#B3261E;color:#fff;font-weight:600}
+#drawer button[data-p="notice"].hot::after{content:"নতুন";margin-left:10px;background:#fff;color:#B3261E;border-radius:999px;padding:0 9px;font-size:12px}
+#burger.dot{position:relative}#burger.dot::after{content:"";position:absolute;top:5px;right:5px;width:13px;height:13px;border-radius:50%;background:#ff3b30;border:2px solid #fff}
+.item.fresh{background:rgba(232,87,12,.14);border-radius:10px;padding-left:10px;padding-right:10px}
+.newb{display:inline-block;background:#E8570C;color:#fff;border-radius:999px;padding:0 9px;font-size:12px;font-weight:700;margin-right:4px}
+#bar{display:none;position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);background:#8B1E24;color:#fff;border-radius:12px;padding:10px 14px;z-index:40;text-align:center;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="logo" aria-hidden="true">🛕</span><div><h1>সিদ্ধেশ্বরী কালী মন্দির</h1><p class="ad">গড়ইখালি, পাইকগাছা, খুলনা</p><p>স্থাপিত: ৮ ফেব্রুয়ারি ১৮৮৭</p></div></div>
+ <button id="burger" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+</header>
+<div id="ov"></div>
+<aside id="drawer" aria-label="মেনু">
+ <h2>মেনু</h2>
+ <button data-p="home">হোম</button><button data-p="history">মন্দিরের ইতিহাস</button><button data-p="puja">পূজা</button><button data-p="notice">নোটিশ ও ঘোষণা</button><button data-p="donate">অনুদান</button><button data-p="committee">কমিটি</button><button data-p="priest">পুরোহিত</button><button data-p="contact">যোগাযোগ</button><button data-p="feedback">মতামত</button><button data-p="settings">সেটিংস</button><button data-p="admin">অ্যাডমিন</button>
+</aside>
+<main>
+
+<section class="pg" id="pg-home">
+ <div class="hero"><div id="hero-img"></div><div class="cap"><h2>স্বাগতম আমাদের মন্দিরে</h2><p>ধর্ম, ঐতিহ্য ও ভক্তির পবিত্র মিলনস্থল</p></div></div>
+ <div class="card adm"><label for="hero-f">মন্দিরের ছবি (হোম পাতার উপরে দেখাবে)</label><input id="hero-f" type="file" accept="image/*"><button class="sec" id="hero-rm">ছবি সরিয়ে দিন</button></div>
+ <h3 class="sh">আমাদের মন্দির</h3>
+ <div class="tiles"><button class="tile" data-go="history"><span>📜</span>মন্দিরের ইতিহাস</button><button class="tile" data-go="puja"><span>🙏</span>পূজা</button><button class="tile" data-go="notice"><span>📢</span>নোটিশ ও ঘোষণা</button><button class="tile gold" data-go="donate"><span>💰</span>অনুদান</button></div>
+ <button class="cta" data-go="donate"><b>🙏 মন্দিরের উন্নয়নে অনুদান দিন</b><small>আপনার সহযোগিতায় এগিয়ে যাক মন্দিরের কার্যক্রম।</small></button>
+ <a class="loc" href="https://maps.app.goo.gl/v9Dd29KYTk7uRGyj9" target="_blank" rel="noopener">📍 মন্দিরের লোকেশন ম্যাপে দেখুন</a>
+ <div class="card"><h2>সংক্ষিপ্ত পরিচিতি</h2><p class="txt" id="intro"></p></div>
+ <div class="card adm"><label for="intro-t">পরিচিতির লেখা সম্পাদনা</label><textarea id="intro-t" rows="5"></textarea><button class="pri" id="intro-save">সংরক্ষণ করুন</button></div>
+ <div id="ph"></div>
+ <div class="card"><h2>নিত্য আরতি ও পূজা</h2><div id="a-list"></div>
+  <div class="adm"><div class="row"><div><label for="a-name">নাম</label><input id="a-name" placeholder="যেমন: সন্ধ্যা আরতি"></div><div><label for="a-time">সময়</label><input id="a-time" type="time"></div></div><button class="pri" id="a-add">আরতি যোগ করুন</button></div></div>
+ <div class="card"><h2>আসন্ন পূজা</h2><div id="h-ev"></div></div>
+ <div class="magh"><span aria-hidden="true">🌺</span><p>প্রতি বছর মাঘ মাসের শেষ মঙ্গলবার মায়ের বাৎসরিক পূজা অর্চনা হয়</p></div>
+</section>
+
+<section class="pg" id="pg-history" hidden>
+ <div class="card"><h2>মন্দিরের ইতিহাস</h2><p class="txt" id="hist"></p></div>
+ <div class="card adm"><label for="hist-t">ইতিহাস সম্পাদনা</label><textarea id="hist-t" rows="9"></textarea><button class="pri" id="hist-save">সংরক্ষণ করুন</button></div>
+</section>
+
+<section class="pg" id="pg-puja" hidden>
+ <div class="ptabs" role="tablist"><button class="ptab on" data-k="kali" role="tab" aria-selected="true">🌺 কালী পূজা</button><button class="ptab" data-k="durga" role="tab" aria-selected="false">🪔 দুর্গা পূজা</button><button class="ptab wide" data-k="upcoming" role="tab" aria-selected="false">📅 আসন্ন পূজা</button></div>
+ <div class="card"><h2 id="p-title">কালী পূজা</h2><div id="e-list"></div></div>
+ <div class="card adm"><h2 id="p-add-t">নতুন কালী পূজা</h2>
+  <label for="e-name">পূজার নাম / বিবরণ</label><input id="e-name" placeholder="যেমন: দীপাবলির কালীপূজা ২০২৬">
+  <div class="row"><div><label for="e-date">তারিখ</label><input id="e-date" type="date"></div><div><label for="e-tithi">তিথি</label><input id="e-tithi" placeholder="যেমন: অমাবস্যা"></div></div>
+  <div id="e-detail-w" hidden><label for="e-detail">বিস্তারিত (ঐচ্ছিক)</label><textarea id="e-detail" rows="3" placeholder="যেমন: সকাল ৯টায় পূজা শুরু, দুপুরে প্রসাদ বিতরণ"></textarea></div>
+  <label for="e-file">ছবি বা PDF (ঐচ্ছিক, সর্বোচ্চ ১০ MB)</label><input id="e-file" type="file" accept="image/*,application/pdf">
+  <button class="pri" id="e-add">পূজা যোগ করুন</button></div>
+</section>
+
+<section class="pg" id="pg-notice" hidden>
+ <div class="card" id="push-card"><h2>🔔 নোটিফিকেশন</h2><p class="txt" id="push-msg">নতুন নোটিশ এলে ফোনে খবর পেতে নোটিফিকেশন চালু করুন।</p><button class="pri" id="push-on">নোটিফিকেশন চালু করুন</button><button class="sec" id="push-off" hidden>বন্ধ করুন</button></div>
+ <div class="card"><h2>নোটিশ ও ঘোষণা</h2><div id="n-list"></div></div>
+ <div class="card adm"><h2>নতুন নোটিশ</h2>
+  <label for="n-title">শিরোনাম</label><input id="n-title">
+  <label for="n-body">বিস্তারিত</label><textarea id="n-body" rows="3"></textarea>
+  <label class="chk"><input type="checkbox" id="n-push" checked> সবার ফোনে নোটিফিকেশন পাঠান</label>
+  <button class="pri" id="n-add">নোটিশ প্রকাশ করুন</button></div>
+</section>
+
+<section class="pg" id="pg-donate" hidden>
+ <div class="card pay"><h2>অনুদান পাঠানোর নাম্বার</h2><div class="chips"><span style="background:#D1125F">বিকাশ</span><span style="background:#C2570C">নগদ</span><span style="background:#8C3494">রকেট</span></div><div class="num">01988495321</div><button class="sec" id="copy-n">নাম্বার কপি করুন</button><p class="note">বিকাশ, নগদ বা রকেট, যেকোনো একটি দিয়ে এই নাম্বারে অনুদান পাঠাতে পারেন।</p></div>
+ <div class="sum"><div><small>মোট আয়</small><b class="in" id="s-in">০</b></div><div><small>মোট খরচ</small><b class="out" id="s-out">০</b></div><div><small>জমা</small><b id="s-bal">০</b></div></div>
+ <div class="card"><h2>অনুদান ও হিসাব</h2><div id="m-list"></div></div>
+ <div class="card adm"><h2>নতুন হিসাব</h2>
+  <label for="m-type">ধরন</label>
+  <select id="m-type"><option value="দান">দান (আয়)</option><option value="চাঁদা">চাঁদা (আয়)</option><option value="খরচ">খরচ</option></select>
+  <label for="m-name">নাম</label><input id="m-name" placeholder="যেমন: রমেশ দাস, ফুল ও ধূপ">
+  <label for="m-note">বিবরণ (ঐচ্ছিক)</label><textarea id="m-note" rows="3" placeholder="যেমন: কালীপূজার জন্য ফুল, ধূপ ও প্রদীপের তেল কেনা হয়েছে"></textarea>
+  <div class="row"><div><label for="m-amt">টাকা</label><input id="m-amt" type="number" inputmode="numeric" min="1"></div><div><label for="m-date">তারিখ</label><input id="m-date" type="date"></div></div>
+  <button class="pri" id="m-add">হিসাব যোগ করুন</button></div>
+</section>
+
+<section class="pg" id="pg-committee" hidden>
+ <div class="card"><h2>কমিটি</h2><div id="b-list"></div></div>
+ <div class="card adm"><h2>নতুন সদস্য</h2>
+  <label for="b-name">নাম</label><input id="b-name">
+  <label for="b-photo">ছবি (ঐচ্ছিক)</label><input id="b-photo" type="file" accept="image/*">
+  <label for="b-role">পদবি</label><input id="b-role" placeholder="যেমন: সভাপতি, সম্পাদক, সদস্য">
+  <label for="b-phone">ফোন</label><input id="b-phone" type="tel" inputmode="tel">
+  <button class="pri" id="b-add">সদস্য যোগ করুন</button></div>
+</section>
+
+<section class="pg" id="pg-priest" hidden>
+ <div class="card"><h2>পুরোহিত</h2><div id="pr-list"></div></div>
+ <div class="card adm"><h2>নতুন পুরোহিত</h2>
+  <label for="pr-name">নাম</label><input id="pr-name">
+  <label for="pr-photo">ছবি (ঐচ্ছিক)</label><input id="pr-photo" type="file" accept="image/*">
+  <label for="pr-phone">মোবাইল নাম্বার</label><input id="pr-phone" type="tel" inputmode="tel">
+  <button class="pri" id="pr-add">পুরোহিত যোগ করুন</button></div>
+</section>
+
+<section class="pg" id="pg-panjika" hidden>
+ <div id="pf"></div>
+ <div id="pj-wrap" hidden><div class="card" id="pj"><h2>মাসের পঞ্জিকা</h2>
+  <div class="pjh"><button id="pj-prev" aria-label="আগের মাস">‹</button><div><b id="pj-t"></b><small id="pj-b"></small></div><button id="pj-next" aria-label="পরের মাস">›</button></div>
+  <div class="pjg" id="pj-w"></div><div class="pjg" id="pj-g"></div>
+  <div class="pjd" id="pj-d"></div>
+  <div class="adm"><label for="pj-n">এই দিনের তিথি / শুভ সময় / বিশেষ কথা</label><input id="pj-n"><div class="row"><button class="pri" id="pj-save">সংরক্ষণ</button><button class="sec" id="pj-clr" style="margin-top:12px">মুছুন</button></div></div>
+  <p class="note">বাংলা তারিখ বাংলাদেশের সরকারি বঙ্গাব্দ অনুযায়ী। তিথি ও নক্ষত্র পাইকগাছার সূর্যোদয়ের সময় ধরে গাণিতিক হিসাবে বের করা। তিথি শেষের সময় কয়েক মিনিট এদিক-ওদিক হতে পারে, আর পূজার দিনক্ষণ ঠিক করার নিয়ম আলাদা, তাই বিশেষ পূজার আগে মন্দিরের পঞ্জিকা দেখে মিলিয়ে নিন। ছোট চিহ্ন: 🌕 পূর্ণিমা, 🌑 অমাবস্যা, এ = একাদশী। নিচের ঘরে অ্যাডমিন নিজের লেখা যোগ করতে পারেন।</p></div></div>
+</section>
+
+<section class="pg" id="pg-contact" hidden>
+ <div class="card pay"><h2>যোগাযোগ</h2><p class="txt">সিদ্ধেশ্বরী কালী মন্দির
+গড়ইখালি, পাইকগাছা, খুলনা</p>
+  <div class="num">01988495321</div>
+  <a class="pri" href="tel:01988495321" style="display:block;text-align:center;text-decoration:none;padding:10px 14px;border-radius:8px">ফোন করুন</a>
+  <div class="num" style="font-size:19px;margin-top:16px;letter-spacing:0;word-break:break-all">siddheshwaripk@gmail.com</div>
+  <a class="sec" href="mailto:siddheshwaripk@gmail.com" style="display:block;text-align:center;text-decoration:none;padding:10px 14px;border-radius:8px">ইমেইল করুন</a>
+  <a class="sec" href="https://maps.app.goo.gl/v9Dd29KYTk7uRGyj9" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:10px 14px;border-radius:8px">📍 মন্দিরের লোকেশন (ম্যাপে দেখুন)</a></div>
+</section>
+
+<section class="pg" id="pg-feedback" hidden>
+ <div class="card"><h2>আপনার মতামত</h2><p class="txt">মন্দির নিয়ে আপনার পরামর্শ, অভিযোগ বা শুভেচ্ছা লিখুন। নিচের বোতাম চাপলে আপনার ফোনের ইমেইল অ্যাপ খুলবে। সেখানে শুধু "পাঠান" চাপলেই মতামত মন্দিরের ইমেইলে চলে যাবে।</p>
+  <label for="f-name">আপনার নাম (ঐচ্ছিক)</label><input id="f-name" autocomplete="name">
+  <label for="f-contact">ফোন বা ইমেইল (ঐচ্ছিক, উত্তর পেতে চাইলে)</label><input id="f-contact">
+  <label for="f-msg">আপনার মতামত</label><textarea id="f-msg" rows="6"></textarea>
+  <button class="pri" id="f-send">✉️ ইমেইলে পাঠান</button><button class="sec" id="f-copy">লেখা কপি করুন</button><p class="note" id="f-note" role="status"></p></div>
+</section>
+
+<section class="pg" id="pg-settings" hidden>
+ <div class="card"><h2>সেটিংস</h2>
+  <label for="theme">রং</label>
+  <select id="theme"><option value="auto">ফোনের সেটিং অনুযায়ী</option><option value="light">দিনের রং</option><option value="dark">রাতের রং</option></select>
+  <p class="note">এই অ্যাপের তথ্য শুধু আপনার এই ফোন বা ব্রাউজারে জমা থাকে।</p></div>
+</section>
+
+<section class="pg" id="pg-admin" hidden>
+ <div class="card" id="ad-in"><h2>অ্যাডমিন প্রবেশ</h2><p class="txt">এই অংশ শুধু মন্দিরের অ্যাডমিনদের জন্য।</p>
+  <label for="ad-em">ইমেইল</label><input id="ad-em" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+  <label for="ad-pw">পাসওয়ার্ড</label><input id="ad-pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="chk"><input type="checkbox" id="ad-show"> পাসওয়ার্ড দেখান</label>
+  <button class="pri" id="ad-go">প্রবেশ করুন</button><button class="sec" id="ad-forgot">পাসওয়ার্ড ভুলে গেছি</button><p class="note" id="ad-msg" role="status"></p></div>
+ <div class="card" id="ad-out"><h2>অ্যাডমিন চালু আছে</h2><p class="txt">এখন সব পাতায় যোগ, সম্পাদনা ও মোছার সুবিধা দেখা যাবে। যা করবেন, তা সঙ্গে সঙ্গে সবার ফোনে দেখা যাবে।</p>
+  <label for="ad-newpw">নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</label><input id="ad-newpw" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="sec" id="ad-newpw-go">পাসওয়ার্ড বদলান</button><p class="note" id="ad-msg2" role="status"></p><button class="sec" id="push-test">🔔 নোটিফিকেশন পরীক্ষা করুন</button><p class="note" id="push-test-msg" role="status"></p>
+  <button class="sec" id="ad-off">বের হন</button></div>
+</section>
+
+</main>
+<div id="bar" role="status"></div>
+<footer class="dev">Dev by Suvajyoti Mondal</footer>
+<script type="module">
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+import * as CFG from "./config.js";
+const {SUPABASE_URL,SUPABASE_KEY}=CFG;
+const $=id=>document.getElementById(id);
+let S={money:[],aarti:[],events:[],notices:[],mem:[],priests:[],pj:{},intro:"",history:"",hero:"",theme:"auto"};
+try{S.theme=localStorage.getItem("mandir-theme")||"auto"}catch(e){}
+let admin=false,editId=null,sb=null,pk="kali";
+const TBL={money:"money",aarti:"aarti",events:"events",notices:"notices",mem:"members",priests:"priests"};
+const bar=m=>{const b=$("bar");b.textContent=m||"";b.style.display=m?"block":"none"};
+const run=async f=>{if(!sb){bar("সেটআপ বাকি: config.js ফাইলে Supabase-এর তথ্য বসান।");return false}
+ try{const r=await f();if(r&&r.error)throw r.error;loadAll(false);return true}
+ catch(e){console.error(e);const t=(e&&e.message)||"";bar(e&&(e.code==="42501"||/row-level security|permission/i.test(t))?"এই কাজের অনুমতি নেই। অ্যাডমিন হিসেবে ঢুকুন।":"সংরক্ষণ করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।");setTimeout(()=>bar(""),5000);return false}};
+const authMsg=e=>{const c=(e&&(e.code||e.name))||"",t=(e&&e.message)||"";
+ if(c==="invalid_credentials"||/invalid login/i.test(t))return"ইমেইল বা পাসওয়ার্ড মেলেনি।";
+ if(c==="email_not_confirmed"||/not confirmed/i.test(t))return"এই ইমেইল এখনও নিশ্চিত করা হয়নি। Supabase-এ ইউজার বানানোর সময় Auto Confirm User টিক দিতে হয়।";
+ if(/rate limit|too many|security purposes/i.test(t))return"অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।";
+ if(/fetch|network/i.test(t))return"ইন্টারনেট সংযোগ নেই।";
+ return"কাজটি হয়নি।"+(c?" (কোড: "+c+")":"")+(t?" "+t:"")};
+async function load(k,full){try{
+  if(k==="site"){const {data,error}=await sb.from("site").select("intro,history,pj"+(full?",hero":"")).eq("id","main").maybeSingle();if(error)throw error;const d=data||{};S.intro=d.intro||"";S.history=d.history||"";S.pj=d.pj||{};if(full)S.hero=d.hero||""}
+  else{const {data,error}=await sb.from(TBL[k]).select("*");if(error)throw error;S[k]=(data||[]).map(x=>k==="money"?{...x,amt:Number(x.amt)}:x);if(k==="notices")noticesOk=true}
+  draw()}catch(e){console.error(e);bar("তথ্য আনা যায়নি। ইন্টারনেট দেখুন।");setTimeout(()=>bar(""),4000)}}
+const loadAll=full=>Promise.all(["aarti","events","notices","money","mem","priests","site"].map(k=>load(k,full)));
+const T2K={aarti:"aarti",events:"events",notices:"notices",money:"money",members:"mem",priests:"priests",site:"site"};
+function listen(){loadAll(true);
+ sb.channel("mandir").on("postgres_changes",{event:"*",schema:"public"},p=>{const k=T2K[p.table];if(k)load(k,k==="site")}).subscribe();
+ setInterval(()=>{if(!document.hidden)loadAll(false)},300000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll(false)})}
+let editPid=null;
+function editP(id){if(!admin)return;const m=S.priests.find(x=>x.id===id);if(!m)return;editPid=id;$("pr-name").value=m.name;$("pr-phone").value=m.phone||"";$("pr-add").textContent="তথ্য আপডেট করুন";$("pr-name").scrollIntoView({block:"center"});$("pr-name").focus()}
+function editM(id){if(!admin)return;const m=S.mem.find(x=>x.id===id);if(!m)return;editId=id;$("b-name").value=m.name;$("b-role").value=m.role||"";$("b-phone").value=m.phone||"";$("b-add").textContent="সদস্যের তথ্য আপডেট করুন";$("b-name").scrollIntoView({block:"center"});$("b-name").focus()}
+const bn=n=>Number(n).toLocaleString("bn-BD");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd=d=>{try{return new Date(d+"T00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+const ft=t=>{try{const[h,m]=t.split(":");return new Date(2000,0,1,h,m).toLocaleTimeString("bn-BD",{hour:"numeric",minute:"2-digit"})}catch(e){return t}};
+const iso=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const uid=()=>Date.now()+Math.floor(Math.random()*1000);
+const rm=(k,id)=>{if(!admin)return;
+ if(k==="events"){const x=S.events.find(e=>e.id===id);if(x&&x.file_path)Promise.resolve(sb.storage.from("puja-files").remove([x.file_path])).catch(()=>{})}
+ run(()=>sb.from(TBL[k]).delete().eq("id",id))};
+const del=(k,id)=>`<button class="del adm-i" aria-label="মুছুন" onclick="rm('${k}','${id}')">✕</button>`;
+const empty=t=>`<div class="empty">${t}</div>`;
+const fileHtml=x=>{if(!x.file_path)return"";const u=SUPABASE_URL+"/storage/v1/object/public/puja-files/"+x.file_path;
+ return x.file_type==="pdf"?`<a class="fl" href="${u}" target="_blank" rel="noopener">📄 ${esc(x.file_name||"PDF")}</a>`:`<a href="${u}" target="_blank" rel="noopener"><img class="th" src="${u}" alt="${esc(x.name)}" loading="lazy"></a>`};
+const dl=d=>{const[y,m,dd]=d.split("-").map(Number),[ty,tmo,tdy]=iso().split("-").map(Number),n=Math.round((Date.UTC(y,m-1,dd)-Date.UTC(ty,tmo-1,tdy))/864e5);
+ return n<0?'<span class="dl done">সম্পন্ন</span>':n===0?'<span class="dl today">আজই পূজা</span>':n===1?'<span class="dl">আগামীকাল</span>':`<span class="dl">আর ${bnn(n)} দিন বাকি</span>`};
+const evRow=x=>{const up=x.kind==="upcoming",[y,m,d]=x.date.split("-").map(Number),lab=up?"":(x.kind==="durga"?"দুর্গা পূজা":"কালী পূজা")+" · ",wd=up?" · "+WD[new Date(y,m-1,d).getDay()]:"";
+ return `<div class="item"><div class="m"><div class="t">${esc(x.name)}</div><div class="s">${lab}${fd(x.date)}${wd}${x.tithi?" · তিথি: "+esc(x.tithi):""}</div>${up&&x.detail?`<p class="txt nt">${esc(x.detail)}</p>`:""}<div class="dlw">${dl(x.date)}</div>${fileHtml(x)}</div>${del("events",x.id)}</div>`};
+
+function draw(){
+ markNotices();
+ $("hero-img").innerHTML=S.hero&&S.hero.startsWith("data:image/")?`<img src="${S.hero}" alt="সিদ্ধেশ্বরী কালী মন্দির">`:'<div class="ph0" aria-hidden="true">🛕</div>';
+ $("intro").textContent=S.intro||"পরিচিতি এখনও যোগ করা হয়নি।";
+ $("hist").textContent=S.history||"ইতিহাস এখনও যোগ করা হয়নি।";
+ const as=[...S.aarti].sort((a,b)=>a.time.localeCompare(b.time));
+ $("a-list").innerHTML=as.length?as.map(x=>`<div class="item"><div class="time">${ft(x.time)}</div><div class="m t">${esc(x.name)}</div>${del("aarti",x.id)}</div>`).join(""):empty("কোনো আরতির সময় যোগ করা হয়নি।");
+ const es=[...S.events].sort((a,b)=>a.date.localeCompare(b.date));
+ const up=es.filter(x=>x.date>=iso()).slice(0,5);
+ $("h-ev").innerHTML=up.length?up.map(x=>evRow(x).replace(/<button class="del[^]*?<\/button>/,"")).join(""):empty("আসন্ন কোনো পূজা যোগ করা হয়নি।");
+ const pes=es.filter(x=>(x.kind||"kali")===pk),pn=pk==="durga"?"দুর্গা":pk==="upcoming"?"আসন্ন":"কালী";
+ $("e-list").innerHTML=pes.length?pes.map(evRow).join(""):empty("এখনও কোনো "+pn+" পূজার তারিখ যোগ করা হয়নি।");
+ $("p-title").textContent=pn+" পূজা";$("p-add-t").textContent="নতুন "+pn+" পূজা";$("e-detail-w").hidden=pk!=="upcoming";
+ document.querySelectorAll(".ptab").forEach(b=>{const on=b.dataset.k===pk;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+ const ns=[...S.notices].sort((a,b)=>b.date.localeCompare(a.date));
+ $("n-list").innerHTML=ns.length?ns.map(x=>`<div class="item${freshN.has(x.id)?" fresh":""}"><div class="m"><div class="t">${freshN.has(x.id)?'<span class="newb">নতুন</span> ':""}${esc(x.title)}</div><div class="s">${fd(x.date)}</div>${x.body?`<p class="txt">${esc(x.body)}</p>`:""}</div>${del("notices",x.id)}</div>`).join(""):empty("এখন কোনো নোটিশ নেই।");
+ let inn=0,out=0;S.money.forEach(x=>x.type==="খরচ"?out+=x.amt:inn+=x.amt);
+ $("s-in").textContent="৳"+bn(inn);$("s-out").textContent="৳"+bn(out);
+ const b=inn-out;$("s-bal").textContent="৳"+bn(b);$("s-bal").className=b<0?"out":"in";
+ const ms=[...S.money].sort((a,b)=>b.date.localeCompare(a.date));
+ $("m-list").innerHTML=ms.length?ms.map(x=>`<div class="item"><div class="m"><div class="t">${esc(x.name)}</div><div class="s">${esc(x.type)} · ${fd(x.date)}</div>${x.note?`<p class="txt nt">${esc(x.note)}</p>`:""}</div><div class="amt ${x.type==="খরচ"?"out":"in"}">${x.type==="খরচ"?"−":"+"}৳${bn(x.amt)}</div>${del("money",x.id)}</div>`).join(""):empty("এখনও কোনো হিসাব নেই।");
+ $("b-list").innerHTML=S.mem.length?[...S.mem].sort((a,b)=>(a.ord||0)-(b.ord||0)).map(x=>`<div class="mem"><div class="top">${x.photo&&x.photo.startsWith("data:image/")?`<img class="ph" src="${x.photo}" alt="${esc(x.name)}">`:`<div class="ph" aria-hidden="true">👤</div>`}<div class="t">${esc(x.name)}</div><button class="del adm-i" aria-label="সম্পাদনা" onclick="editM('${x.id}')">✎</button>${del("mem",x.id)}</div><div class="sub"><div class="r">${esc(x.role||"সদস্য")}</div>${x.phone?`<a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>`:""}</div></div>`).join(""):empty("কমিটির সদস্য এখনও যোগ করা হয়নি।");
+ $("pr-list").innerHTML=S.priests.length?[...S.priests].sort((a,b)=>(a.ord||0)-(b.ord||0)).map(x=>`<div class="mem"><div class="top">${x.photo&&x.photo.startsWith("data:image/")?`<img class="ph" src="${x.photo}" alt="${esc(x.name)}">`:`<div class="ph" aria-hidden="true">🕉️</div>`}<div class="t">${esc(x.name)}</div><button class="del adm-i" aria-label="সম্পাদনা" onclick="editP('${x.id}')">✎</button>${del("priests",x.id)}</div><div class="sub"><div class="r">পুরোহিত</div>${x.phone?`<a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>`:""}</div></div>`).join(""):empty("পুরোহিতের তথ্য এখনও যোগ করা হয়নি।");
+ $("ad-in").hidden=admin;$("ad-out").hidden=!admin;
+ document.body.classList.toggle("admin",admin);
+ pj();renderHome();if(!$("pg-panjika").hidden)renderFull();
+}
+function theme(){const t=S.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);$("theme").value=t}
+
+const pages=["home","history","puja","notice","donate","committee","priest","contact","feedback","panjika","settings","admin"];
+function menu(o){$("drawer").classList.toggle("open",o);$("ov").classList.toggle("open",o);$("burger").setAttribute("aria-expanded",o)}
+function show(p){if(!pages.includes(p))p="home";
+ pages.forEach(x=>{$("pg-"+x).hidden=x!==p});
+ document.querySelectorAll("#drawer button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.p===p)||b.removeAttribute("aria-current"));
+ document.querySelectorAll("#drawer button").forEach(b=>{if(b.dataset.p===p)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ $("intro-t").value=S.intro;$("hist-t").value=S.history;if(p==="panjika")renderFull();if(p!=="notice")freshN.clear();else{draw();pushState()}
+ menu(false);window.scrollTo(0,0)}
+document.querySelectorAll("#drawer button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.p;show(b.dataset.p)});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+$("burger").onclick=()=>menu(!$("drawer").classList.contains("open"));
+$("ov").onclick=()=>menu(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+
+$("theme").onchange=e=>{S.theme=e.target.value;try{localStorage.setItem("mandir-theme",S.theme)}catch(_){}theme()};
+$("intro-save").onclick=()=>{if(!admin)return;run(()=>sb.from("site").upsert({id:"main",intro:$("intro-t").value.trim()}))};
+$("hist-save").onclick=()=>{if(!admin)return;run(()=>sb.from("site").upsert({id:"main",history:$("hist-t").value.trim()}))};
+$("a-add").onclick=async()=>{if(!admin)return;const name=$("a-name").value.trim(),time=$("a-time").value;
+ if(!name||!time){alert("আরতির নাম ও সময় দিন।");return}
+ if(await run(()=>sb.from("aarti").insert({name,time}))){$("a-name").value="";$("a-time").value=""}};
+const imgBlob=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);c.toBlob(b=>b?res(b):rej(new Error("x")),"image/jpeg",.82)};im.onerror=()=>rej(new Error("x"));im.src=r.result};r.onerror=()=>rej(new Error("x"));r.readAsDataURL(f)});
+$("e-add").onclick=async()=>{if(!admin)return;const name=$("e-name").value.trim(),date=$("e-date").value,tithi=$("e-tithi").value.trim();
+ if(!name||!date){alert("পূজার নাম ও তারিখ দিন।");return}
+ const detail=$("e-detail").value.trim(),f=$("e-file").files[0];let fp={};
+ if(f){const isPdf=f.type==="application/pdf";
+  if(!isPdf&&!(f.type||"").startsWith("image/")){alert("শুধু ছবি বা PDF ফাইল দেওয়া যাবে।");return}
+  if(f.size>10*1024*1024){alert("ফাইলটি ১০ MB-এর চেয়ে বড়। ছোট ফাইল দিন।");return}
+  let blob=f;if(!isPdf){try{blob=await imgBlob(f)}catch(e){alert("ছবিটি পড়া যায়নি। অন্য ছবি দিয়ে চেষ্টা করুন।");return}}
+  const path=pk+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+(isPdf?"pdf":"jpg");
+  bar("ফাইল আপলোড হচ্ছে…");
+  const {error}=await sb.storage.from("puja-files").upload(path,blob,{contentType:isPdf?"application/pdf":"image/jpeg"});
+  bar("");if(error){bar("ফাইল তোলা যায়নি। "+(error.message||""));setTimeout(()=>bar(""),6000);return}
+  fp={file_path:path,file_name:(f.name||"").slice(0,80),file_type:isPdf?"pdf":"image"}}
+ if(await run(()=>sb.from("events").insert({name,date,tithi,kind:pk,...(pk==="upcoming"&&detail?{detail}:{}),...fp}))){$("e-name").value="";$("e-date").value="";$("e-tithi").value="";$("e-detail").value="";$("e-file").value=""}};
+$("n-add").onclick=async()=>{if(!admin)return;const title=$("n-title").value.trim(),body=$("n-body").value.trim();
+ if(!title){alert("নোটিশের শিরোনাম লিখুন।");return}
+ if(await run(()=>sb.from("notices").insert({title,body,date:iso()}))){
+  const send=$("n-push").checked;$("n-title").value="";$("n-body").value="";
+  if(send){bar("নোটিফিকেশন পাঠানো হচ্ছে…");const r=await notifyAll("নতুন নোটিশ: "+title,body||"বিস্তারিত দেখতে অ্যাপ খুলুন");
+   bar(r.ok?"✓ নোটিশ যোগ হয়েছে। "+bnn((r.data&&r.data.sent)||0)+" জনের ফোনে নোটিফিকেশন গেছে।":"নোটিশ যোগ হয়েছে, কিন্তু নোটিফিকেশন পাঠানো যায়নি। ("+r.err+")");setTimeout(()=>bar(""),8000)}}};
+$("m-date").value=iso();
+$("m-add").onclick=async()=>{if(!admin)return;const name=$("m-name").value.trim(),note=$("m-note").value.trim(),amt=+$("m-amt").value;
+ if(!name||!(amt>0)){alert("নাম ও টাকার পরিমাণ লিখুন।");return}
+ if(await run(()=>sb.from("money").insert({type:$("m-type").value,name,...(note?{note}:{}),amt,date:$("m-date").value||iso()}))){$("m-name").value="";$("m-note").value="";$("m-amt").value=""}};
+const shrink=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=240;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);res(c.toDataURL("image/jpeg",.8))};im.onerror=()=>res("");im.src=r.result};r.onerror=()=>res("");r.readAsDataURL(f)});
+$("b-add").onclick=async()=>{if(!admin)return;const name=$("b-name").value.trim();
+ if(!name){alert("সদস্যের নাম লিখুন।");return}
+ const f=$("b-photo").files[0],photo=f?await shrink(f):"",role=$("b-role").value.trim(),phone=$("b-phone").value.trim(),id=editId;
+ const ok=await run(()=>id?sb.from("members").update(photo?{name,role,phone,photo}:{name,role,phone}).eq("id",id):sb.from("members").insert({name,role,phone,photo,ord:Date.now()}));
+ if(ok){editId=null;$("b-add").textContent="সদস্য যোগ করুন";$("b-name").value="";$("b-role").value="";$("b-phone").value="";$("b-photo").value=""}};
+$("pr-add").onclick=async()=>{if(!admin)return;const name=$("pr-name").value.trim();
+ if(!name){alert("পুরোহিতের নাম লিখুন।");return}
+ const f=$("pr-photo").files[0],photo=f?await shrink(f):"",phone=$("pr-phone").value.trim(),id=editPid;
+ const ok=await run(()=>id?sb.from("priests").update(photo?{name,phone,photo}:{name,phone}).eq("id",id):sb.from("priests").insert({name,phone,photo,ord:Date.now()}));
+ if(ok){editPid=null;$("pr-add").textContent="পুরোহিত যোগ করুন";$("pr-name").value="";$("pr-phone").value="";$("pr-photo").value=""}};
+
+$("ad-go").onclick=async()=>{const msg=$("ad-msg");if(!sb){msg.textContent="সেটআপ বাকি আছে।";return}
+ const em=$("ad-em").value.trim(),pw=$("ad-pw").value;if(!em||!pw){msg.textContent="ইমেইল ও পাসওয়ার্ড দিন।";return}
+ const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+ if(error){msg.textContent=authMsg(error);return}
+ $("ad-pw").value="";msg.textContent=""};
+$("ad-show").onchange=e=>{$("ad-pw").type=e.target.checked?"text":"password"};
+$("ad-off").onclick=()=>{if(sb)sb.auth.signOut()};
+$("ad-forgot").onclick=async()=>{const em=$("ad-em").value.trim(),msg=$("ad-msg");if(!sb||!em){msg.textContent="আগে ইমেইল ঘরে আপনার ইমেইল লিখুন।";return}
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+ msg.textContent=error?authMsg(error):"পাসওয়ার্ড বদলানোর লিংক ইমেইলে পাঠানো হয়েছে। Spam ফোল্ডারও দেখুন।"};
+$("ad-newpw-go").onclick=async()=>{const p=$("ad-newpw").value,msg=$("ad-msg2");if(!sb||!admin)return;if(p.length<8){msg.textContent="পাসওয়ার্ডে কমপক্ষে ৮টি অক্ষর থাকতে হবে।";return}
+ const {error}=await sb.auth.updateUser({password:p});msg.textContent=error?authMsg(error):"পাসওয়ার্ড বদলানো হয়েছে।";if(!error)$("ad-newpw").value=""};
+
+const heroShrink=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(1000,im.width),h=Math.round(im.height*w/im.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);res(c.toDataURL("image/jpeg",.78))};im.onerror=()=>res("");im.src=r.result};r.onerror=()=>res("");r.readAsDataURL(f)});
+$("hero-f").onchange=async e=>{if(!admin)return;const f=e.target.files[0];if(!f)return;const d=await heroShrink(f);if(!d){alert("ছবিটি পড়া যায়নি।");return}await run(()=>sb.from("site").upsert({id:"main",hero:d}));e.target.value=""};
+$("hero-rm").onclick=()=>{if(!admin)return;run(()=>sb.from("site").upsert({id:"main",hero:""}))};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;show(b.dataset.go)});
+$("copy-n").onclick=async()=>{const b=$("copy-n"),n="01988495321";let ok=false;
+ try{await navigator.clipboard.writeText(n);ok=true}catch(e){const t=document.createElement("textarea");t.value=n;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(_){}t.remove()}
+ b.textContent=ok?"কপি হয়েছে ✓":"কপি করা যায়নি, নাম্বারটি চেপে ধরে কপি করুন";setTimeout(()=>b.textContent="নাম্বার কপি করুন",2500)};
+const WD=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],WS=["রবি","সোম","মঙ্গল","বুধ","বৃহ","শুক্র","শনি"];
+const GM=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const BM=["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+const bnn=n=>Number(n).toLocaleString("bn-BD",{useGrouping:false});
+const pad2=n=>String(n).padStart(2,"0");
+const leapY=y=>y%4===0&&(y%100!==0||y%400===0);
+function bdate(y,m,d){const u=Date.UTC(y,m,d),sy=Date.UTC(y,3,14)<=u?y:y-1;let n=Math.round((u-Date.UTC(sy,3,14))/864e5),i=0;const L=[31,31,31,31,31,31,30,30,30,30,leapY(sy+1)?30:29,30];while(n>=L[i]){n-=L[i];i++}return{d:n+1,m:i,y:sy-593}}
+const TN=["প্রতিপদ","দ্বিতীয়া","তৃতীয়া","চতুর্থী","পঞ্চমী","ষষ্ঠী","সপ্তমী","অষ্টমী","নবমী","দশমী","একাদশী","দ্বাদশী","ত্রয়োদশী","চতুর্দশী"];
+const tName=t=>t===14?"পূর্ণিমা":t===29?"অমাবস্যা":TN[t%15];
+const NK=["অশ্বিনী","ভরণী","কৃত্তিকা","রোহিণী","মৃগশিরা","আর্দ্রা","পুনর্বসু","পুষ্যা","অশ্লেষা","মঘা","পূর্বফাল্গুনী","উত্তরফাল্গুনী","হস্তা","চিত্রা","স্বাতী","বিশাখা","অনুরাধা","জ্যেষ্ঠা","মূলা","পূর্বাষাঢ়া","উত্তরাষাঢ়া","শ্রবণা","ধনিষ্ঠা","শতভিষা","পূর্বভাদ্রপদ","উত্তরভাদ্রপদ","রেবতী"];
+const RAD=Math.PI/180,mod=(a,n)=>((a%n)+n)%n;
+const MT=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665]];
+function lon(ms){const T=(ms/864e5+2440587.5-2451545)/36525,Lp=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T,E=1-0.002516*T;
+ let s=0;for(const[a,b,c,d,v]of MT)s+=v*(b?Math.pow(E,Math.abs(b)):1)*Math.sin((a*D+b*M+c*Mp+d*F)*RAD);
+ s+=3958*Math.sin((119.75+131.849*T)*RAD)+1962*Math.sin((Lp-F)*RAD)+318*Math.sin((53.09+479264.29*T)*RAD);
+ const L0=280.46646+36000.76983*T,Ms=357.52911+35999.05029*T;
+ return{moon:mod(Lp+s/1e6,360),sun:mod(L0+(1.914602-0.004817*T)*Math.sin(Ms*RAD)+0.019993*Math.sin(2*Ms*RAD)+0.000289*Math.sin(3*Ms*RAD)-0.00569,360)}}
+const elong=ms=>{const e=lon(ms);return mod(e.moon-e.sun,360)};
+function sunTimes(y,m,d){const u=Date.UTC(y,m,d),n=Math.round((u-Date.UTC(y,0,1))/864e5)+1,B=RAD*360/365*(n-81),eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
+ dec=Math.asin(Math.sin(23.44*RAD)*Math.sin(lon(u+6*36e5).sun*RAD)),la=LAT*RAD,
+ H=Math.acos(Math.max(-1,Math.min(1,(Math.sin(-.833*RAD)-Math.sin(la)*Math.sin(dec))/(Math.cos(la)*Math.cos(dec)))))/RAD/15,noon=12-LNG/15-eot/60;
+ return{rise:u+(noon-H)*36e5,set:u+(noon+H)*36e5}}
+function tith0(y,m,d){const st=sunTimes(y,m,d),phi=elong(st.rise);return{t:Math.floor(phi/12),rise:st.rise,set:st.set}}
+function panj(y,m,d){const a=tith0(y,m,d),target=(a.t+1)*12;let tm=a.rise;
+ for(let i=0;i<6;i++){const p=elong(tm),r=mod(elong(tm+36e5)-p,360)||12;tm+=(mod(target-p+180,360)-180)/r*36e5}
+ const l=lon(a.rise),ay=23.857+0.013969*(y+m/12-2000);
+ return{t:a.t,end:tm,rise:a.rise,set:a.set,ni:Math.floor(mod(l.moon-ay,360)/(360/27))}}
+const fmtT=ms=>{const x=new Date(ms+6*36e5),h=x.getUTCHours(),mi=x.getUTCMinutes(),p=h<4?"রাত":h<6?"ভোর":h<12?"সকাল":h<15?"দুপুর":h<17?"বিকাল":h<19?"সন্ধ্যা":"রাত";
+ return p+" "+bnn(h%12||12)+":"+(mi<10?"০":"")+bnn(mi)};
+const tm=(y,m,d)=>{const t=tith0(y,m,d).t,c=t===14?"p":t===29?"a":t%15===10?"e":"",s={p:"🌕",a:"🌑",e:"এ"}[c];return c?`<u class="${c}">${s}</u>`:""};
+function pd(y,m,d){const p=panj(y,m,d),nx=tName((p.t+1)%30),same=Math.floor((p.end+6*36e5)/864e5)===Math.floor(Date.UTC(y,m,d)/864e5);
+ return `<p>🌙 তিথি: ${p.t<15?"শুক্ল":"কৃষ্ণ"} পক্ষ, <b>${tName(p.t)}</b> <span class="s">(${fmtT(p.end)}${same?"":", পরদিন"} পর্যন্ত, এরপর ${nx})</span></p><p>⭐ নক্ষত্র: ${NK[p.ni]}</p><p>🌅 সূর্যোদয় ${fmtT(p.rise)} · 🌇 সূর্যাস্ত ${fmtT(p.set)}</p>`}
+const LAT=22.58,LNG=89.33,TZ=6*36e5;
+const jdOf=ms=>ms/864e5+2440587.5;
+const ayan=ms=>23.857+0.013969*((jdOf(ms)-2451545)/365.25);
+const sid=ms=>{const e=lon(ms),a=ayan(ms);return{m:mod(e.moon-a,360),s:mod(e.sun-a,360)}};
+const F_T=ms=>elong(ms),F_N=ms=>sid(ms).m,F_S=ms=>sid(ms).s,F_Y=ms=>{const q=sid(ms);return mod(q.m+q.s,360)};
+const rate=(f,t)=>mod(f(t+36e5)-f(t),360)||0.5;
+function cross(f,target,g){let t=g;for(let i=0;i<8;i++){const p=f(t),r=rate(f,t);t+=(mod(target-p+180,360)-180)/r*36e5}return t}
+function segs(f,step,t0,t1){const out=[],p0=f(t0);let k=Math.floor(p0/step);const r0=rate(f,t0);
+ let st=cross(f,k*step,t0-(p0-k*step)/r0*36e5),en=cross(f,(k+1)*step,t0+((k+1)*step-p0)/r0*36e5);out.push({k,st,en});
+ while(en<t1){k++;const r=rate(f,en);st=en;en=cross(f,(k+1)*step,en+step/r*36e5);out.push({k,st,en})}return out}
+const YG=["বিষ্কম্ভ","প্রীতি","আয়ুষ্মান","সৌভাগ্য","শোভন","অতিগণ্ড","সুকর্মা","ধৃতি","শূল","গণ্ড","বৃদ্ধি","ধ্রুব","ব্যাঘাত","হর্ষণ","বজ্র","সিদ্ধি","ব্যতীপাত","বরীয়ান","পরিঘ","শিব","সিদ্ধ","সাধ্য","শুভ","শুক্ল","ব্রহ্ম","ঐন্দ্র","বৈধৃতি"];
+const KN=["বব","বালব","কৌলব","তৈতিল","গর","বণিজ","বিষ্টি (ভদ্রা)"];
+const kName=k=>k===0?"কিংস্তুঘ্ন":k>=57?["শকুনি","চতুষ্পদ","নাগ"][k-57]:KN[(k-1)%7];
+const RS=["মেষ","বৃষ","মিথুন","কর্কট","সিংহ","কন্যা","তুলা","বৃশ্চিক","ধনু","মকর","কুম্ভ","মীন"];
+const LT=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359]];
+const RT=[[0,0,1,0,-20905355],[2,0,-1,0,-3699111],[2,0,0,0,-2955968],[0,0,2,0,-569925],[0,1,0,0,48888],[0,0,0,2,-3149],[2,0,-2,0,246158],[2,-1,-1,0,-152138],[2,0,1,0,-170733],[2,-1,0,0,-204586],[0,1,-1,0,-129620],[1,0,0,0,108743],[0,1,1,0,104755]];
+function moonEq(ms){const T=(jdOf(ms)-2451545)/36525,Lp=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T,E=1-0.002516*T;
+ let b=0,r=385000.56;const ar=(a,bm,c,d)=>(a*D+bm*M+c*Mp+d*F)*RAD,ef=bm=>bm?Math.pow(E,Math.abs(bm)):1;
+ for(const[a,bm,c,d,v]of LT)b+=v*ef(bm)*Math.sin(ar(a,bm,c,d));
+ const A1=119.75+131.849*T;b+=-2235*Math.sin(Lp*RAD)+382*Math.sin((313.45+481266.484*T)*RAD)+175*Math.sin((A1-F)*RAD)+175*Math.sin((A1+F)*RAD)+127*Math.sin((Lp-Mp)*RAD)-115*Math.sin((Lp+Mp)*RAD);
+ for(const[a,bm,c,d,v]of RT)r+=v/1000*ef(bm)*Math.cos(ar(a,bm,c,d));
+ const lam=lon(ms).moon*RAD,bet=b/1e6*RAD,eps=(23.439291-0.0130042*T)*RAD;
+ return{ra:mod(Math.atan2(Math.sin(lam)*Math.cos(eps)-Math.tan(bet)*Math.sin(eps),Math.cos(lam))/RAD,360),dec:Math.asin(Math.sin(bet)*Math.cos(eps)+Math.cos(bet)*Math.sin(eps)*Math.sin(lam)),r}}
+function moonAlt(ms){const q=moonEq(ms),th=mod(280.46061837+360.98564736629*(jdOf(ms)-2451545)+LNG,360),H=(th-q.ra)*RAD,la=LAT*RAD;
+ const h=Math.asin(Math.sin(la)*Math.sin(q.dec)+Math.cos(la)*Math.cos(q.dec)*Math.cos(H))/RAD;return h-(0.7275*Math.asin(6378.14/q.r)/RAD-0.5667)}
+function bis(a,b){const fa=moonAlt(a)>=0;for(let i=0;i<18;i++){const c=(a+b)/2;if((moonAlt(c)>=0)===fa)a=c;else b=c}return(a+b)/2}
+function moonRS(y,m,d){const t0=Date.UTC(y,m,d)-TZ;let rise=null,set=null,pv=moonAlt(t0);
+ for(let i=1;i<=144;i++){const t=t0+i*6e5,v=moonAlt(t);if(pv<0&&v>=0&&rise===null)rise=bis(t-6e5,t);else if(pv>=0&&v<0&&set===null)set=bis(t-6e5,t);pv=v}return{rise,set}}
+const RAH=[8,2,7,5,6,4,3],YAM=[5,4,3,2,1,7,6],GUL=[7,6,5,4,3,2,1],BAR=[4,7,2,5,8,3,6],KAL=[[5],[2],[6],[3],[7],[4],[1,8]];
+function dayParts(sr,ss,wd){const sg=(ss-sr)/8,P=n=>[sr+(n-1)*sg,sr+n*sg];return{rahu:P(RAH[wd]),yama:P(YAM[wd]),guli:P(GUL[wd]),bara:P(BAR[wd]),kala:KAL[wd].map(P)}}
+const PC={};
+function PJ(dk){if(PC[dk])return PC[dk];const[y,m0,d]=dk.split("-").map(Number),m=m0-1,n=new Date(y,m,d+1),st=sunTimes(y,m,d),st2=sunTimes(n.getFullYear(),n.getMonth(),n.getDate()),sr=st.rise,ss=st.set,sr2=st2.rise,wd=new Date(y,m,d).getDay();
+ return PC[dk]={y,m,d,sr,ss,sr2,wd,tit:segs(F_T,12,sr,sr2),nak:segs(F_N,360/27,sr,sr2),yog:segs(F_Y,360/27,sr,sr2),kar:segs(F_T,6,sr,sr2),ras:segs(F_N,30,sr,sr2),ph:elong(sr),mr:moonRS(y,m,d),parts:dayParts(sr,ss,wd),mu:(ss-sr)/15,sr_s:Math.floor(sid(sr).s/30)}}
+
+const dayIdx=ms=>Math.floor((ms+TZ)/864e5);
+const addDays=(dk,n)=>{const[y,m,d]=dk.split("-").map(Number),t=new Date(y,m-1,d+n);return t.getFullYear()+"-"+pad2(t.getMonth()+1)+"-"+pad2(t.getDate())};
+let pdk=null;
+const curSeg=(a,ref)=>a.find(s=>ref<s.en)||a[a.length-1];
+const pks=k=>k<15?"শুক্ল":"কৃষ্ণ";
+function moonSVG(phi){const c=Math.cos(phi*RAD),rx=(Math.abs(c)*20).toFixed(2),wax=phi<180,sw=wax?(phi<90?0:1):(phi<270?0:1);
+ return `<svg viewBox="0 0 40 40" width="48" height="48"><circle cx="20" cy="20" r="20" fill="#3a4676"/><path d="M20 0A20 20 0 0 ${wax?1:0} 20 40A${rx} 20 0 0 ${sw} 20 0Z" fill="#f3efd8"/></svg>`}
+function renderHome(){const P=PJ(iso()),now=Date.now(),bd=bdate(P.y,P.m,P.d),span=P.ss-P.sr,pos=t=>Math.max(0,Math.min(100,(t-P.sr)/span*100)),ab=[P.sr+7*P.mu,P.sr+8*P.mu],rh=P.parts.rahu,ref=now>=P.sr&&now<P.sr2?now:P.sr;
+ $("ph").innerHTML=`<div class="pcard"><span class="pbadge">আজকের পঞ্জিকা</span><div class="pbig">${bnn(bd.d)} ${BM[bd.m]}, ${bnn(bd.y)}</div>
+ <div class="psub"><span>${WD[P.wd]}, ${bnn(P.d)} ${GM[P.m]}</span><span class="pchip">${pks(curSeg(P.tit,ref).k)} পক্ষ</span></div>
+ <div class="tl"><i class="g" style="left:${pos(ab[0])}%;width:${pos(ab[1])-pos(ab[0])}%"></i><i class="r" style="left:${pos(rh[0])}%;width:${pos(rh[1])-pos(rh[0])}%"></i>${now>=P.sr&&now<=P.ss?`<i class="n" style="left:${pos(now)}%"></i>`:""}</div>
+ <div class="tlt"><span style="color:#ffc15a">☀ ${fmtT(P.sr)}</span><span style="color:#b9a8e8">${fmtT(P.ss)} 🌙</span></div>
+ <div class="lg"><i style="background:#5fd18a"></i>শুভ (অভিজিৎ) ${fmtT(ab[0])} – ${fmtT(ab[1])}</div>
+ <div class="lg"><i style="background:#ff8a7a"></i>রাহুকাল ${fmtT(rh[0])} – ${fmtT(rh[1])}</div>
+ <div class="p3"><div><small>তিথি</small><b>${tName(curSeg(P.tit,ref).k)}</b></div><div><small>নক্ষত্র</small><b>${NK[curSeg(P.nak,ref).k]}</b></div><div><small>যোগ</small><b>${YG[curSeg(P.yog,ref).k]}</b></div></div>
+ <button class="plink" data-act="full">সম্পূর্ণ পঞ্জিকা দেখুন →</button></div>`}
+function renderFull(){const k=pdk||iso();pdk=k;const P=PJ(k),PT=PJ(iso()),now=Date.now(),isT=k===iso(),bd=bdate(P.y,P.m,P.d),ref=isT&&now>=P.sr&&now<P.sr2?now:P.sr,isDay=now>=PT.sr&&now<PT.ss;
+ const cT=curSeg(P.tit,ref),cN=curSeg(P.nak,ref),cY=curSeg(P.yog,ref),cK=curSeg(P.kar,ref),pr=s=>Math.round(Math.max(0,Math.min(1,(ref-s.st)/(s.en-s.st)))*100);
+ const r0=Math.floor(Date.UTC(P.y,P.m,P.d)/864e5),suf=ms=>{const i=dayIdx(ms);return i>r0?" (পরদিন)":i<r0?" (আগের দিন)":""},T1=ms=>fmtT(ms)+suf(ms),RG=(a,b)=>fmtT(a)+" – "+fmtT(b);
+ let f;if(isDay)f=(now-PT.sr)/(PT.ss-PT.sr);else{const nl=864e5-(PT.ss-PT.sr),s0=now>=PT.ss?PT.ss:PT.ss-864e5;f=Math.min(1,Math.max(0,(now-s0)/nl))}
+ const X=t=>8+80*t,Y=t=>330-140*Math.sin(Math.PI*t);let pts="";for(let i=0;i<=24;i++){const t=i/24;pts+=(i?"L":"M")+X(t).toFixed(1)+" "+Y(t).toFixed(1)}
+ const body=isDay?`<div class="sun"></div>`:moonSVG(elong(now));
+ const L=P.ss-P.sr,dm=`${bnn(Math.floor(L/36e5))} ঘণ্টা ${bnn(Math.round(L%36e5/6e4))} মিনিট`,N=864e5-L,nm=`${bnn(Math.floor(N/36e5))} ঘণ্টা ${bnn(Math.round(N%36e5/6e4))} মিনিট`;
+ const list=(a,nm2)=>a.map(s=>`<div class="pr"><span>${nm2(s)}</span><b>${T1(s.st)} – ${T1(s.en)}</b></div>`).join("");
+ const row=(l,v,c)=>`<div class="pr ${c||""}"><span>${l}</span><b>${v}</b></div>`;
+ const pp=P.parts,evs=S.events.filter(e=>e.date===k),note=(S.pj||{})[k],mAlt=isT?moonAlt(now)>=0:null;
+ $("pf").innerHTML=`<div class="sky ${isDay?"day":"night"}"><svg class="arc" viewBox="0 0 100 370" preserveAspectRatio="none"><path d="${pts}"/></svg>
+ <div class="nav"><button data-act="prev">‹ আগের দিন</button>${isT?"":`<button data-act="today">আজ</button>`}<button data-act="next">পরের দিন ›</button></div>
+ <div class="dn">${bnn(bd.d)}</div><div class="mn">${BM[bd.m]}</div><div class="ys">${bnn(bd.y)} বঙ্গাব্দ · ${WD[P.wd]}</div>
+ <div class="tt"><i></i>${pks(cT.k)} ${tName(cT.k)}</div>
+ <div class="chips"><span>বাংলাদেশ: ${bnn(bd.d)} ${BM[bd.m]}, ${bnn(bd.y)}</span><span>ইংরেজি: ${bnn(P.d)} ${GM[P.m]} ${bnn(P.y)}</span></div>
+ <div class="body" style="left:${X(f)}%;top:${Y(f)}px">${body}</div>
+ <svg class="tmp" viewBox="0 0 60 90"><rect x="29" y="0" width="1.6" height="14" fill="#5c6b8c"/><path d="M30.6 0L43 4.5L30.6 9Z" fill="#f08a24"/><path d="M30 8C22 22 19 38 16 62L16 80L44 80L44 62C41 38 38 22 30 8Z" fill="#5c6b8c"/><rect x="8" y="80" width="44" height="9" fill="#5c6b8c"/></svg><div class="hill"></div></div>
+ <div class="sheet">
+ <div class="box"><div class="g3"><div><small>নক্ষত্র</small><b>${NK[cN.k]}</b><div class="bar"><i style="width:${pr(cN)}%;background:#fff"></i></div><small style="margin-top:8px">শেষ ${T1(cN.en)}</small></div>
+ <div><small>যোগ</small><b style="color:#7be0a2">${YG[cY.k]}</b><div class="bar"><i style="width:${pr(cY)}%;background:#7be0a2"></i></div><small style="margin-top:8px">শেষ ${T1(cY.en)}</small></div>
+ <div><small>করণ</small><b style="color:#ffb25e">${kName(cK.k)}</b><div class="bar"><i style="width:${pr(cK)}%;background:#ffb25e"></i></div><small style="margin-top:8px">শেষ ${T1(cK.en)}</small></div></div></div>
+ <div class="box"><div class="g4"><div><small>সূর্যোদয়</small><b>${fmtT(P.sr)}</b></div><div><small>সূর্যাস্ত</small><b>${fmtT(P.ss)}</b></div><div><small>চন্দ্রোদয়</small><b>${P.mr.rise?fmtT(P.mr.rise):"—"}</b></div><div><small>চন্দ্রাস্ত</small><b>${P.mr.set?fmtT(P.mr.set):"—"}</b></div></div></div>
+ <div class="box"><div class="g3" style="grid-template-columns:1fr 1fr"><div><small>ব্রহ্ম মুহূর্ত</small><b style="font-size:17px">${RG(P.sr-96*6e4,P.sr-48*6e4)}</b></div><div><small>অভিজিৎ মুহূর্ত</small><b style="font-size:17px">${RG(P.sr+7*P.mu,P.sr+8*P.mu)}</b></div></div></div>
+ <div class="foot">দিনের দৈর্ঘ্য ${dm}${mAlt===null?"":" · চাঁদ এখন "+(mAlt?"আকাশে":"দিগন্তের নিচে")}</div>
+ ${evs.length||note?`<div class="box"><h3>এই দিনের বিশেষ</h3>${evs.map(e=>row("🙏 "+esc(e.name),esc(e.tithi||""))).join("")}${note?row("মন্দিরের লেখা",esc(note)):""}</div>`:""}
+ <div class="box"><h3>তিথি</h3>${list(P.tit,s=>pks(s.k)+" "+tName(s.k))}</div>
+ <div class="box"><h3>নক্ষত্র</h3>${list(P.nak,s=>NK[s.k])}</div>
+ <div class="box"><h3>যোগ</h3>${list(P.yog,s=>YG[s.k])}</div>
+ <div class="box"><h3>করণ</h3>${list(P.kar,s=>kName(s.k))}</div>
+ <div class="box"><h3>রাশি</h3>${list(P.ras,s=>"চন্দ্র "+RS[s.k]+" রাশিতে")}${row("সূর্য রাশি",RS[P.sr_s])}</div>
+ <div class="box"><h3>অশুভ সময়</h3>${row("রাহুকাল",RG(...pp.rahu),"bad")}${row("যমগণ্ড",RG(...pp.yama),"bad")}${row("গুলিক কাল",RG(...pp.guli),"bad")}${row("বারবেলা",RG(...pp.bara),"bad")}${row("কালবেলা",pp.kala.map(a=>RG(...a)).join("<br>"),"bad")}</div>
+ <div class="box"><h3>শুভ সময়</h3>${row("ব্রহ্ম মুহূর্ত",RG(P.sr-96*6e4,P.sr-48*6e4),"good")}${row("অভিজিৎ মুহূর্ত",RG(P.sr+7*P.mu,P.sr+8*P.mu),"good")}</div>
+ <div class="box"><h3>দিন ও রাত</h3>${row("দিনমান",dm)}${row("রাত্রিমান",nm)}${row("চন্দ্রের কলা",pks(cT.k)+" পক্ষ, "+tName(cT.k))}</div>
+ <button class="pmbtn" data-act="month">📅 মাসের সম্পূর্ণ পঞ্জিকা</button>
+ <p class="nt2">সময়গুলো পাইকগাছার জন্য গাণিতিক হিসাবে (দৃক পদ্ধতিতে) বের করা। ছাপা পঞ্জিকার (সূর্যসিদ্ধান্ত) সঙ্গে কয়েক মিনিট, কখনও এক দিনেরও তফাত হতে পারে, তাই পূজার দিনক্ষণ ঠিক করার আগে মন্দিরের পঞ্জিকা দেখে নিন। অমৃত যোগ ও মাহেন্দ্র যোগ এখানে নেই, ওগুলো ছাপা পঞ্জিকা দেখে অ্যাডমিন দিনের লেখায় যোগ করতে পারেন।</p></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+ if(a==="full"){pdk=iso();location.hash="panjika";show("panjika")}
+ else if(a==="prev"||a==="next"){pdk=addDays(pdk||iso(),a==="prev"?-1:1);renderFull()}
+ else if(a==="today"){pdk=iso();renderFull()}
+ else if(a==="month"){const w=$("pj-wrap");w.hidden=!w.hidden;if(!w.hidden){const[y,m]=(pdk||iso()).split("-").map(Number);pvy=y;pvm=m-1;psel=pdk||iso();pj();w.scrollIntoView({behavior:"smooth",block:"start"})}}
+ else if(a==="open"){pdk=psel;$("pj-wrap").hidden=true;renderFull();window.scrollTo(0,0)}});
+setInterval(()=>{renderHome()},60000);
+
+let noticesOk=false,seenN=null,freshN=new Set();
+const SEEN_KEY="mandir-seen-notices";
+try{const r=localStorage.getItem(SEEN_KEY);seenN=r?new Set(JSON.parse(r)):null}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem(SEEN_KEY,JSON.stringify([...seenN]))}catch(e){}};
+function markNotices(){if(!noticesOk)return;
+ if(seenN===null){seenN=new Set(S.notices.map(x=>x.id));saveSeen()}
+ if(admin||!$("pg-notice").hidden){let ch=false;S.notices.forEach(x=>{if(!seenN.has(x.id)){if(!admin)freshN.add(x.id);seenN.add(x.id);ch=true}});if(ch)saveSeen()}
+ const n=S.notices.filter(x=>!seenN.has(x.id)).length,t=document.querySelector('.tile[data-go="notice"]'),dr=document.querySelector('#drawer [data-p="notice"]');
+ if(!t||!dr)return;t.classList.toggle("hot",n>0);dr.classList.toggle("hot",n>0);$("burger").classList.toggle("dot",n>0);
+ let nb=t.querySelector(".nb");if(n>0){if(!nb){nb=document.createElement("em");nb.className="nb";t.appendChild(nb)}nb.textContent="নতুন "+bnn(n)}else if(nb)nb.remove()}
+const VAPID=CFG.VAPID_PUBLIC_KEY||"";
+const b64u=s=>{const r=atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushState(){const m=$("push-msg"),on=$("push-on"),off=$("push-off");
+ if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){m.textContent="এই ফোন বা ব্রাউজারে নোটিফিকেশন সমর্থিত নয়।";on.hidden=true;off.hidden=true;return}
+ if(!VAPID||/PASTE/i.test(VAPID)){m.textContent="নোটিফিকেশনের সেটআপ এখনও বাকি আছে।";on.hidden=true;off.hidden=true;return}
+ if(Notification.permission==="denied"){m.textContent="নোটিফিকেশন বন্ধ করা আছে। ফোনের সেটিংসে এই অ্যাপের নোটিফিকেশনের অনুমতি চালু করুন।";on.hidden=true;off.hidden=true;return}
+ let sub=null;try{const reg=await navigator.serviceWorker.ready;sub=await reg.pushManager.getSubscription()}catch(e){}
+ if(sub&&Notification.permission==="granted"){try{const j=sub.toJSON();sb.from("push_subs").insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth}).then(()=>{},()=>{})}catch(e){}
+  m.textContent="✓ নোটিফিকেশন চালু আছে। নতুন নোটিশ এলে ফোনে খবর আসবে।";on.hidden=true;off.hidden=false}
+ else{m.textContent="নতুন নোটিশ এলে ফোনে খবর পেতে নোটিফিকেশন চালু করুন।";on.hidden=false;off.hidden=true}}
+$("push-on").onclick=async()=>{const m=$("push-msg");
+ const fail=(t,e)=>{console.error(e);m.textContent=t+(e&&(e.name||e.message)?" ["+(e.name||"")+(e.message?": "+String(e.message).slice(0,150):"")+"]":"")};
+ let key;try{key=b64u(VAPID);if(key.length!==65||key[0]!==4)throw new Error("চাবির দৈর্ঘ্য ঠিক নয়")}
+ catch(e){return fail("config.js-এর VAPID_PUBLIC_KEY ঠিক নেই। পাবলিক চাবিটা পুরোটা (প্রায় ৮৭ অক্ষর) কোটেশনের ভেতরে বসান।",e)}
+ let reg;try{const perm=await Notification.requestPermission();if(perm!=="granted"){m.textContent="অনুমতি দেওয়া হয়নি। চালু করতে হলে অনুমতি দিতে হবে।";return}
+  reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,r)=>setTimeout(()=>r(new Error("সার্ভিস ওয়ার্কার চালু হয়নি")),8000))])}
+ catch(e){return fail("অনুমতি বা সার্ভিস ওয়ার্কার নিয়ে সমস্যা।",e)}
+ let sub;try{sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}
+ catch(e){if(e&&e.name==="InvalidStateError"){try{const o=await reg.pushManager.getSubscription();if(o)await o.unsubscribe();sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}catch(e2){return fail("ফোনের নোটিফিকেশন সার্ভিসের সঙ্গে যুক্ত হওয়া যায়নি।",e2)}}
+  else return fail("ফোনের নোটিফিকেশন সার্ভিসের সঙ্গে যুক্ত হওয়া যায়নি।",e)}
+ try{const j=sub.toJSON(),{error}=await sb.from("push_subs").insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});if(error&&error.code!=="23505")throw error}
+ catch(e){return fail("তালিকায় আপনার ফোনের নাম যোগ করা যায়নি।",e)}
+ pushState()};
+$("push-off").onclick=async()=>{try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}pushState()};
+async function notifyAll(title,body){try{const {data,error}=await sb.functions.invoke("notify",{body:{title,body,url:"./#notice"}});if(error)throw error;if(data&&data.error)throw new Error(data.error);return{ok:true,data}}
+ catch(e){console.error(e);let m=(e&&e.message)||"";try{if(e&&e.context&&e.context.json){const j=await e.context.json();if(j&&j.error)m=j.error}}catch(_){}return{ok:false,err:m||"অজানা ত্রুটি"}}}
+$("push-test").onclick=async()=>{const m=$("push-test-msg");if(!admin)return;m.textContent="পাঠানো হচ্ছে…";const r=await notifyAll("পরীক্ষা","এটি একটি পরীক্ষামূলক নোটিফিকেশন");
+ m.textContent=r.ok?"পাঠানো হয়েছে: "+bnn(r.data.sent||0)+" জনকে, ব্যর্থ: "+bnn(r.data.failed||0)+" (মোট "+bnn(r.data.total||0)+" জন চালু রেখেছেন)":"পাঠানো যায়নি: "+r.err};
+let pvy=new Date().getFullYear(),pvm=new Date().getMonth(),psel=iso();
+function pj(){
+ const dim=new Date(pvy,pvm+1,0).getDate(),off=new Date(pvy,pvm,1).getDay(),b1=bdate(pvy,pvm,1),b2=bdate(pvy,pvm,dim),td=iso();
+ $("pj-t").textContent=GM[pvm]+" "+bnn(pvy);
+ $("pj-b").textContent=b1.y!==b2.y?BM[b1.m]+" "+bnn(b1.y)+" – "+BM[b2.m]+" "+bnn(b2.y):BM[b1.m]+(b2.m!==b1.m?" – "+BM[b2.m]:"")+" "+bnn(b2.y);
+ $("pj-w").innerHTML=WS.map(w=>`<div class="wd">${w}</div>`).join("");
+ let h="".padStart(0);for(let i=0;i<off;i++)h+="<div></div>";
+ for(let d=1;d<=dim;d++){const k=pvy+"-"+pad2(pvm+1)+"-"+pad2(d),b=bdate(pvy,pvm,d),mk=S.events.some(e=>e.date===k)||(S.pj&&S.pj[k]);
+  h+=`<button class="d${k===td?" today":""}${k===psel?" sel":""}${mk?" mk":""}" data-k="${k}" aria-label="${bnn(d)} ${GM[pvm]}">${tm(pvy,pvm,d)}<b>${bnn(d)}</b><i>${bnn(b.d)}</i></button>`}
+ $("pj-g").innerHTML=h;
+ const[y,m,d]=psel.split("-").map(Number),bd=bdate(y,m-1,d),dt=new Date(y,m-1,d),evs=S.events.filter(e=>e.date===psel),note=(S.pj||{})[psel];
+ $("pj-d").innerHTML=`<div class="t">${WD[dt.getDay()]}, ${bnn(d)} ${GM[m-1]} ${bnn(y)}</div><div class="s">${bnn(bd.d)} ${BM[bd.m]} ${bnn(bd.y)} বঙ্গাব্দ</div>`+pd(y,m-1,d)+'<button class="sec" data-act="open">এই দিনের সম্পূর্ণ পঞ্জিকা দেখুন</button>'+evs.map(e=>`<p>🙏 ${esc(e.name)}${e.tithi?" · তিথি: "+esc(e.tithi):""}</p>`).join("")+(note?`<p>${esc(note)}</p>`:(evs.length?"":'<p class="s">এই দিনের জন্য কোনো লেখা নেই।</p>'));
+ if(document.activeElement!==$("pj-n"))$("pj-n").value=note||""}
+$("pj-g").onclick=e=>{const b=e.target.closest("button.d");if(!b)return;psel=b.dataset.k;pj()};
+$("pj-prev").onclick=()=>{pvm--;if(pvm<0){pvm=11;pvy--}pj()};
+$("pj-next").onclick=()=>{pvm++;if(pvm>11){pvm=0;pvy++}pj()};
+$("pj-save").onclick=()=>{if(!admin)return;const v=$("pj-n").value.trim(),pj={...S.pj};if(v)pj[psel]=v;else delete pj[psel];run(()=>sb.from("site").upsert({id:"main",pj}))};
+$("pj-clr").onclick=()=>{if(!admin)return;const pj={...S.pj};delete pj[psel];$("pj-n").value="";run(()=>sb.from("site").upsert({id:"main",pj}))};
+theme();draw();show(location.hash.slice(1));
+const FB_TO="siddheshwaripk@gmail.com";
+const fbText=()=>{const n=$("f-name").value.trim(),c=$("f-contact").value.trim(),m=$("f-msg").value.trim();return{m,body:"মতামত:\n"+m+"\n\nনাম: "+(n||"—")+"\nযোগাযোগ: "+(c||"—")}};
+$("f-send").onclick=()=>{const t=fbText(),note=$("f-note");if(!t.m){note.textContent="আগে আপনার মতামত লিখুন।";return}
+ note.textContent="ইমেইল অ্যাপ খুলছে। না খুললে \"লেখা কপি করুন\" চেপে নিজের ইমেইল থেকে "+FB_TO+" ঠিকানায় পাঠান।";
+ location.href="mailto:"+FB_TO+"?subject="+encodeURIComponent("মন্দিরের অ্যাপ থেকে মতামত")+"&body="+encodeURIComponent(t.body)};
+$("f-copy").onclick=async()=>{const t=fbText(),note=$("f-note");if(!t.m){note.textContent="আগে আপনার মতামত লিখুন।";return}
+ let ok=false;try{await navigator.clipboard.writeText(t.body);ok=true}catch(e){const a=document.createElement("textarea");a.value=t.body;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+ note.textContent=ok?"কপি হয়েছে। এখন ইমেইল বা হোয়াটসঅ্যাপে পেস্ট করে "+FB_TO+" ঠিকানায় পাঠান।":"কপি করা যায়নি। লেখাটা চেপে ধরে নিজে কপি করুন।"};
+document.querySelectorAll(".ptab").forEach(b=>b.onclick=()=>{pk=b.dataset.k;draw()});
+window.rm=rm;window.editM=editM;window.editP=editP;
+{if(SUPABASE_URL&&SUPABASE_KEY&&!/PASTE|YOUR/i.test(SUPABASE_URL+SUPABASE_KEY)){
+  try{sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+   const check=async s=>{let ok=false;if(s&&s.user){try{const {data}=await sb.rpc("is_admin");ok=data===true}catch(e){}}admin=ok;if(!admin)editId=null;draw()};
+   sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>check(s),0)});
+   sb.auth.getSession().then(({data})=>check(data.session));
+   listen()}
+  catch(e){console.error(e);bar("সার্ভারের সাথে যুক্ত হওয়া যায়নি।")}
+ }else bar("সেটআপ বাকি: config.js ফাইলে Supabase-এর তথ্য বসান।")}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+</script>
+</body>
+</html>
